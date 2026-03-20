@@ -1,0 +1,52 @@
+{
+  "name": "function-picker",
+  "displayName": "Function Picker",
+  "description": "Pick and copy functions from the active file — one at a time or accumulated into a buffer.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "functionPicker.show",
+        "title": "Function Picker: Show"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "functionPickerPanel",
+          "title": "Function Picker",
+          "icon": "$(symbol-method)"
+        }
+      ]
+    },
+    "views": {
+      "functionPickerPanel": [
+        {
+          "type": "webview",
+          "id": "functionPicker.view",
+          "name": "Function Picker"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
